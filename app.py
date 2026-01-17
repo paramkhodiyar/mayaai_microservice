@@ -2,10 +2,13 @@ from fastapi import FastAPI
 from pydantic import BaseModel
 import pandas as pd
 import joblib
+import os
+
+BASE_DIR = os.path.dirname(os.path.abspath(__file__))
 
 # Load model and features ONCE
-model = joblib.load("mayaai_price_model.pkl")
-model_features = joblib.load("mayaai_features.pkl")
+model = joblib.load(os.path.join(BASE_DIR, "mayaai_price_model.pkl"))
+model_features = joblib.load(os.path.join(BASE_DIR, "mayaai_features.pkl"))
 
 app = FastAPI(title="MayaAI Price Prediction Service")
 
