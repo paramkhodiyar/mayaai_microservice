@@ -3,6 +3,7 @@ from pydantic import BaseModel
 import pandas as pd
 import joblib
 import os
+from fastapi.middleware.cors import CORSMiddleware
 
 BASE_DIR = os.path.dirname(os.path.abspath(__file__))
 
@@ -11,7 +12,16 @@ model = joblib.load(os.path.join(BASE_DIR, "mayaai_price_model.pkl"))
 model_features = joblib.load(os.path.join(BASE_DIR, "mayaai_features.pkl"))
 
 app = FastAPI(title="MayaAI Price Prediction Service")
-
+app.add_middleware(
+    CORSMiddleware,
+    allow_origins=[
+        "http://localhost:3000",
+        "https://propify-gamma.vercel.app",
+    ],
+    allow_credentials=True,
+    allow_methods=["*"],
+    allow_headers=["*"],
+)
 # -------------------------------
 # Input schema
 # -------------------------------
